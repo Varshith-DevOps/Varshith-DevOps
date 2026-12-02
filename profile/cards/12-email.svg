@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="170" height="68" viewBox="0 0 170 68" role="img" aria-label="Link - Email">
+<defs>
+
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;src:url('data:font/woff;base64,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') format('woff');}
+
+            @keyframes glowLine { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+            .glow-u { animation: glowLine 2.4s ease-in-out infinite; }
+            
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</defs>
+<rect x="0.5" y="0.5" width="169" height="67" rx="18" ry="18" fill="#0F1012" stroke="#26292E" stroke-width="1"/>
+<a href="mailto:varshithkrish.au@gmail.com" target="_blank">
+<g transform="translate(18.00,21.00) scale(0.9167)"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#FF8A3D"/></g>
+<text x="48.0" y="38.0" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="15.5" fill="#F3EEE6" text-anchor="start" >Email</text>
+<rect class="glow-u" x="16" y="54" width="138" height="3.5" rx="1.75" fill="#FF8A3D"/>
+</a>
+</svg>
