@@ -455,6 +455,7 @@ def fetch_github_data() -> dict[str, Any]:
         query = """
         query($login: String!) {
           user(login: $login) {
+            avatarUrl(size: 240)
             createdAt
             followers { totalCount }
             repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
@@ -494,6 +495,7 @@ def fetch_github_data() -> dict[str, Any]:
                 res = json.loads(resp.read().decode("utf-8"))
                 u = (res.get("data") or {}).get("user")
                 if u:
+                    data["avatar_url"] = u.get("avatarUrl")
                     data["is_sample"] = False
                     data["followers"] = u["followers"]["totalCount"]
                     repos = u["repositories"]
@@ -562,8 +564,17 @@ def fetch_github_data() -> dict[str, Any]:
             if parsed:
                 data["achievements"] = parsed[:6]
 
-    # Avatar fetch
-    av_bytes = _http_get(f"https://avatars.githubusercontent.com/{USERNAME}?s=240", timeout=4.0)
+    # Avatar fetch (GraphQL avatarUrl -> github.com/USER.png -> avatars.githubusercontent.com)
+    av_bytes = None
+    for av_url in [
+        data.get("avatar_url"),
+        f"https://github.com/{USERNAME}.png?size=240",
+        f"https://avatars.githubusercontent.com/{USERNAME}?s=240",
+    ]:
+        if av_url:
+            av_bytes = _http_get(av_url, timeout=6.0)
+            if av_bytes:
+                break
     if av_bytes:
         try:
             av_img = Image.open(io.BytesIO(av_bytes)).convert("RGB").resize((240, 240))
